@@ -294,6 +294,75 @@ class BankAcoount:
 
 account =  BankAcoount("IR123456789")
 account.deposit(1000)
+account.withdraw(500)
+account.balance
+account._account_number
+print("Current Balance: $",account.balance)
 
+class Ticket:
+    def __init__(self,passenger_name, train_number, seat_number):
+        self.__passenger_name = passenger_name
+        self.__train_number = train_number
+        self.__seat_number = seat_number
+        self.__is_confirmed =  False
+
+    def confirm_ticket(self):
+        self.__is_confirmed = True
+
+    def Details(self):
+        status = "Confirmed" if self.__is_confirmed else "Pending"
+        return{
+            "Passenger: ":self.__passenger_name,
+            "Train: ":self.__train_number,
+            "seat Number: ":self.__seat_number,
+            "status: ":status,
+        }
+    
+print("\n==Ticket==")
+
+ticket = Ticket("Abu Huraira",12301, 'A5')
+print("Before Confirmation: ", ticket.Details())
+ticket.confirm_ticket()
+print("After Confirmation: ", ticket.Details())
+
+#polymorphism
+
+class PaymentMethod:
+    def process_payment(self,amount):
+        raise NotImplementedError("Sub-class must implement Abstract Method")
+
+class CreditCard(PaymentMethod):
+    def process_payment(self, amount):
+        return f"Processing {amount} via Credit Card."
+
+class DebitCard(PaymentMethod):
+    def process_payment(self, amount):
+        return f"Processing {amount} via Debit Card."
+
+
+class UPI(PaymentMethod): 
+        def process_payment(self,amount):
+            return f"Processing {amount} via UPI."
+
+class NetBanking(PaymentMethod):
+        def procee_payment(self,amount):
+            return f"Processing {amount} via Netbanking."
+
+def make_payment(payment_method,amount):
+        return payment_method.process_payment(amount)
+
+print("==Payment Method==")
+
+payment =[
+    CreditCard(),
+    DebitCard(),
+    UPI(),
+    NetBanking()
+]
+
+class ticket:
+    def __init__(self,pnr,passenger_name):
+        self.pnr = pnr
+        self.passenger_name  = passenger_name
 
     
