@@ -1,10 +1,10 @@
 # 🚆 Indian Railway Management System
 
-A beginner-friendly Python project that demonstrates the fundamentals of Python programming through an Indian Railway Management System.
+A Python project that demonstrates the fundamentals of Python programming through an Indian Railway Management System.
 
 ## 📌 About the Project
 
-The Indian Railway Management System is a Python-based learning project developed to practice core Python concepts using railway-related examples.
+The Indian Railway Management System is a Python-based project developed to practice core Python concepts using railway-related examples.
 
 It covers passenger booking details, train information, ticket price calculation, train scheduling, object-oriented programming, payment methods, and file handling.
 
@@ -65,13 +65,12 @@ Indian-Railway-System/
 **Step 1: Clone the repository**
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Deepak2004-hue/Indian_Railway_System.git
 ```
-
 **Step 2: Open the project folder**
 
 ```bash
-cd Indian-Railway-System
+cd Indian_Railway_System
 ```
 
 **Step 3: Run the Python file**
@@ -84,7 +83,7 @@ python indian-railway-system.py
 
 The main objective of this project is to strengthen my Python programming skills by implementing real-world railway-related scenarios.
 
-It is part of my continuous learning journey in Python and software development.
+It is part of my continuous learning journey in Python and Data analysis.
 
 ## 🚀 Future Improvements
 
@@ -93,13 +92,13 @@ It is part of my continuous learning journey in Python and software development.
 - Database integration
 - Passenger login and registration
 - Train search and availability checking
-- Graphical User Interface (GUI)
+- Booking data analysis using Pandas.
 
 ## 👨‍💻 Author
 
 **Deepak Prajapati**
 
-Aspiring Python Developer | Python Programming | Object-Oriented Programming
+Aspiring Data Analyst | Python Programming | Object-Oriented Programming
 
 ---
 
