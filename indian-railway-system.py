@@ -53,7 +53,7 @@ passenger_age = 25
 senior_citizen_age = 60
 is_senior = passenger_age >= senior_citizen_age
 
-print(f"/NIS passenger senior citizen? {is_senior}")
+print(f"NIS passenger senior citizen? {is_senior}")
 
 # Age based Pricigs
 
@@ -76,16 +76,11 @@ print(f"ticket price: ${price}")
 # From Loop = display available trains
 
 trains = [
-    {"name": "Rajdhani Express",
-     "number": 12301,
-     "destination": "New Delhi",
-     "name": "Godan Express",
-     "number": 50001,
-     "destination": "Chennai",
-     "name": "Shatabdi Express",
-     "number": 12291,
-     "destination": "Mumbai"}
+    {"name": "Rajdhani Express", "number": 12301, "destination": "New Delhi"},
+    {"name": "Godan Express", "number": 50001, "destination": "Chennai"},
+    {"name": "Shatabdi Express", "number": 12291, "destination": "Mumbai"}
 ]
+
 print("available train:")
 for train in trains:
     print(f"{train['number']}  - {train['name']} to {train['destination']}")
@@ -97,7 +92,7 @@ choice = 0
 
 while choice != 3:
     print("1. Book Ticket")
-    print("2. check tatus")
+    print("2. check status")
     print("3. Exit ")
     choice = int(input("enter your choice:"))
 
@@ -179,7 +174,7 @@ train = [
 # Map
 
 train_names = list(map(lambda x: x['name'], train))
-print(f"\nTrain Names: {train_name}")
+print(f"\nTrain Names: {train_names}")
 
 # Filter
 
@@ -205,7 +200,7 @@ class Train:
     def display_info(self):
         print(f"{self.train_number} - {self.name}")
         print(f"Route: {self.source} to {self.destination}")
-        print(f"Available Deats: {self.available_seats}/{self.total_seats}")
+        print(f"Available Seats: {self.available_seats}/{self.total_seats}")
 
     def book_seats(self):
         if self.available_seats > 0:
@@ -240,7 +235,7 @@ class Train:
 
 class ExpressTrain(Train):
     def __init__(self,train_number,name,source,destination,max_speed):
-        super().__init__(train,name,source,destination)
+        super().__init__(train_number,name,source,destination)
         self.max_speed = max_speed
 
     def get_info(self):
@@ -345,7 +340,7 @@ class UPI(PaymentMethod):
             return f"Processing {amount} via UPI."
 
 class NetBanking(PaymentMethod):
-        def procee_payment(self,amount):
+        def process_payment(self,amount):
             return f"Processing {amount} via Netbanking."
 
 def make_payment(payment_method,amount):
@@ -359,20 +354,25 @@ payment =[
     UPI(),
     NetBanking()
 ]
+for method in payment:
+    print(make_payment(method, 1500))
 
 class ticket:
     def __init__(self,pnr,passenger_name):
         self.pnr = pnr
-        self.passenger_name  = passenger_name
+        self.passenger_name = passenger_name
 
-def _str_(self):
-    return f"Ticket(pnr='{self.pnr}, Passenger_name='{self.passenger_name}')"
+    def __str__(self):
+        return f"Ticket(pnr='{self.pnr}', Passenger_name='{self.passenger_name}')"
 
-def _eq_(self,other):
-    if isinstance(other,ticket):
-        return self.pnr == other.pnr
-    return False
+    def __repr__(self):
+        return self.__str__()
 
+    def __eq__(self,other):
+        if isinstance(other,ticket):
+            return self.pnr == other.pnr
+        return False
+    
 print("== Ticket Magic Methods ==")
 
 ticket1 = ticket("1234567890","Rahul Kumar")
@@ -428,7 +428,7 @@ def safe_file_read(filename):
 
 def safe_file_write(filename,content):
         try:
-            with open(filename,'W') as file:
+            with open(filename,'w') as file:
                 file.write(content)
                 print(f"Successfully wrote to {filename}")
                 return True
@@ -442,11 +442,11 @@ def safe_file_write(filename,content):
 def backup_file(filename):
     try:
         if filename:
-            backup_name = f"{filename}.backup."
+            backup_name = f"{filename}.backup"
             with open(filename, 'r') as original:
                 content = original.read()
-                with open(backup_name,'w'):
-                    backup_name.write(content)
+                with open(backup_name,'w')as backup:
+                    backup.write(content)
                     print(f"backup create: {backup_name}")
                     return True
         else:
@@ -457,7 +457,7 @@ def backup_file(filename):
 
 print("==Safe File Operations==")
 
-content = safe_file_read("example.text")
+content = safe_file_read("example.txt")
 
 safe_file_write("date.txt","sample booking date")
 backup_file("date.txt")
