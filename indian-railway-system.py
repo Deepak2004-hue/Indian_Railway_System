@@ -365,4 +365,106 @@ class ticket:
         self.pnr = pnr
         self.passenger_name  = passenger_name
 
-    
+def _str_(self):
+    return f"Ticket(pnr='{self.pnr}, Passenger_name='{self.passenger_name}')"
+
+def _eq_(self,other):
+    if isinstance(other,ticket):
+        return self.pnr == other.pnr
+    return False
+
+print("== Ticket Magic Methods ==")
+
+ticket1 = ticket("1234567890","Rahul Kumar")
+ticket2 = ticket("1234567890","Rahul Kumar")
+ticket3 = ticket("0987654321","Priya Singh")
+
+print(f"Use-Friendly: {ticket1}")
+print((f"Developer-Friendly: {repr(ticket2)}"))
+print(f"Ticket1 == Ticket2: {ticket1 == ticket2}")
+print(f"Ticket1 == Ticket3: {ticket1 == ticket3}")
+
+# Train schedule management
+
+train_schedule = []
+
+train_schedule.append({
+    "number":12301,
+    "name":"Rajdhani Express",
+    "departure":"14:00",
+    "arrival":"10:30",
+    "duration":"20h 30h"
+})
+
+train_schedule.append({
+    "number":12001,
+    "name":"Shatabdi Express",
+    "departure":"06:00",
+    "arrival":"4h 30h"
+ })
+
+# List Operation
+print("Train Schedule")
+print(f"Total Trains: {len(train_schedule)}")
+first_train = train_schedule[0]
+print(f"First Train: {first_train}")
+morning_trains = train_schedule[:1]
+print(f"morning train: {[t['name'] for t in morning_trains]}")
+print(morning_trains)
+
+def safe_file_read(filename):
+    try:
+        with open(filename,'r') as file:
+            return file.read()
+    except FileNotFoundError:
+        print(f"Error: File' {filename}' not found!")
+        return None
+    except PermissionError:
+        print(f"Error: No permission to read {filename}")
+        return None
+    except Exception as e:
+        print(f"Error: Error reading file {e}")
+        return None
+
+def safe_file_write(filename,content):
+        try:
+            with open(filename,'W') as file:
+                file.write(content)
+                print(f"Successfully wrote to {filename}")
+                return True
+        except PermissionError:
+            print(f'No Permission to write {filename}')
+            return False
+        except Exception as e:
+            print(f"Error: Error writing file {e}")
+            return False
+
+def backup_file(filename):
+    try:
+        if filename:
+            backup_name = f"{filename}.backup."
+            with open(filename, 'r') as original:
+                content = original.read()
+                with open(backup_name,'w'):
+                    backup_name.write(content)
+                    print(f"backup create: {backup_name}")
+                    return True
+        else:
+            print(f"File: '{filename}' do not exists!")
+    except Exception as e:
+        print(f"Error: error creating backup {e}")
+        return False
+
+print("==Safe File Operations==")
+
+content = safe_file_read("example.text")
+
+safe_file_write("date.txt","sample booking date")
+backup_file("date.txt")
+content = safe_file_read("date.txt")
+
+if content:
+    print(f"File Content: {content}")
+                
+            
+        
